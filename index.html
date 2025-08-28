@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindfulTracker - Stop Phubbing, Boost Productivity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+        
+        .phone-detection {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stats-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-brain text-purple-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-800">MindfulTracker</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#dashboard" class="text-gray-600 hover:text-purple-600 transition-colors">Dashboard</a>
+                    <a href="#phubbing" class="text-gray-600 hover:text-purple-600 transition-colors">Phubbing Stats</a>
+                    <a href="#challenges" class="text-gray-600 hover:text-purple-600 transition-colors">Challenges</a>
+                    <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Break Free from Phone Addiction</h1>
+                    <p class="text-xl mb-8 opacity-90">Track your productivity, reduce phubbing, and reclaim your focus with our intelligent monitoring system.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Start Tracking
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/079f47bc-7513-4b4e-84eb-c4f87831f072.png" alt="Person putting phone away while focusing on work with productivity charts visible in background" class="rounded-2xl shadow-2xl" />
+                    <div class="absolute -top-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">87%</div>
+                            <div class="text-sm text-gray-600">Less Phubbing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Your Productivity Dashboard</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="stats-card bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Focus Time</h3>
+                        <i class="fas fa-clock text-purple-500 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">3h 42m</div>
+                    <div class="text-sm text-green-600">+25% from yesterday</div>
+                </div>
+                
+                <div class="stats-card bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Phone Pickups</h3>
+                        <i class="fas fa-mobile-alt text-red-500 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">18</div>
+                    <div class="text-sm text-red-600">-12% from yesterday</div>
+                </div>
+                
+                <div class="stats-card bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Tasks Completed</h3>
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-800 mb-2">7/10</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 70%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Focus Sessions -->
+            <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">Today's Focus Sessions</h3>
+                <div class="grid gap-4">
+                    <div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-green-400 rounded-full mr-4"></div>
+                            <div>
+                                <div class="font-medium">Deep Work Session</div>
+                                <div class="text-sm text-gray-500">9:00 AM - 10:30 AM</div>
+                            </div>
+                        </div>
+                        <div class="text-green-600 font-medium">90 min</div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-yellow-400 rounded-full mr-4"></div>
+                            <div>
+                                <div class="font-medium">Meeting Preparation</div>
+                                <div class="text-sm text-gray-500">11:00 AM - 11:45 AM</div>
+                            </div>
+                        </div>
+                        <div class="text-yellow-600 font-medium">45 min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phubbing Detection Section -->
+    <section id="phubbing" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Combat Phubbing</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Real-time Phone Usage Monitoring</h3>
+                    <p class="text-gray-600 mb-6">Our advanced detection system helps you become aware of your phone usage patterns and reduce phubbing behavior.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Track screen time and app usage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Get alerts for excessive usage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Set daily limits and goals</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="phone-detection p-8 rounded-2xl">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ea9485a-1bb8-4258-82cf-dfb6cf3231cb.png" alt="Smartphone with usage analytics dashboard showing screen time and app usage statistics" class="rounded-xl" />
+                </div>
+            </div>
+
+            <!-- Weekly Stats -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Weekly Phubbing Statistics</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <canvas id="phubbingChart" height="250"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">Top Time-Wasting Apps</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span>Social Media</span>
+                                    <span class="font-medium">2.5h daily</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>News Apps</span>
+                                    <span class="font-medium">1.2h daily</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Games</span>
+                                    <span class="font-medium">0.8h daily</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pulse bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-yellow-500 mr-3"></i>
+                                <span class="font-medium">You're 35% above your daily phone usage goal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section id="challenges" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">30-Day No Phubbing Challenge</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-purple-50 p-6 rounded-xl border border-purple-200">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-trophy text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Day 7: Phone-Free Meals</h3>
+                    <p class="text-gray-600 text-center mb-4">Keep your phone away during all meals today</p>
+                    <div class="text-center">
+                        <div class="inline-flex items-center bg-white px-4 py-2 rounded-full">
+                            <span class="w-3 h-3 bg-green-400 rounded-full mr-2"></span>
+                            <span class="text-sm">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-star text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Day 8: Focus Blocks</h3>
+                    <p class="text-gray-600 text-center mb-4">Complete 3x 45-minute focus sessions without phone</p>
+                    <div class="text-center">
+                        <div class="inline-flex items-center bg-white px-4 py-2 rounded-full">
+                            <span class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
+                            <span class="text-sm">In Progress</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-lock text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Day 9: Digital Sunset</h3>
+                    <p class="text-gray-600 text-center mb-4">No phone use after 8 PM</p>
+                    <div class="text-center">
+                        <div class="inline-flex items-center bg-white px-4 py-2 rounded-full">
+                            <span class="w-3 h-3 bg-gray-300 rounded-full mr-2"></span>
+                            <span class="text-sm">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking -->
+            <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-8 rounded-2xl text-white">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Your Challenge Progress</h3>
+                <div class="flex items-center justify-center mb-6">
+                    <svg class="w-32 h-32 transform -rotate-90">
+                        <circle cx="64" cy="64" r="54" stroke="rgba(255,255,255,0.2)" stroke-width="8" fill="none"></circle>
+                        <circle class="progress-ring" cx="64" cy="64" r="54" stroke="white" stroke-width="8" fill="none" 
+                                stroke-dasharray="339.292" stroke-dashoffset="203.575"></circle>
+                    </svg>
+                    <div class="absolute text-center">
+                        <div class="text-3xl font-bold">40%</div>
+                        <div class="text-sm">Complete</div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="mb-4">7 days completed • 23 days remaining</p>
+                    <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Continue Challenge
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">MindfulTracker</h4>
+                    <p class="text-gray-400">Helping you stay present and productive in a digital world.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Features</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Productivity Tracking</a></li>
+                        <li><a href="#" class="hover:text-white">Phubbing Detection</a></li>
+                        <li><a href="#" class="hover:text-white">Focus Sessions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Research</a></li>
+                        <li><a href="#" class="hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Subscribe</h4>
+                    <p class="text-gray-400 mb-4">Get tips on digital wellness</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg flex-1 text-gray-800">
+                        <button class="bg-purple-600 px-4 py-2 rounded-r-lg hover:bg-purple-700">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 MindfulTracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize phubbing chart
+            const ctx = document.getElementById('phubbingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Phone Pickups',
+                        data: [32, 28, 25, 22, 18, 15, 12],
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Pickups per day'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Simulate live updates
+            setInterval(() => {
+                const focusTime = document.querySelector('.stats-card:nth-child(1) .text-3xl');
+                const pickups = document.querySelector('.stats-card:nth-child(2) .text-3xl');
+                
+                // Random small fluctuations for demo
+                const currentTime = parseInt(focusTime.textContent.split('h')[0]) * 60 + 
+                                   parseInt(focusTime.textContent.split('h')[1].split('m')[0]);
+                const newTime = Math.max(0, currentTime + Math.floor(Math.random() * 3) - 1);
+                
+                const hours = Math.floor(newTime / 60);
+                const minutes = newTime % 60;
+                focusTime.textContent = `${hours}h ${minutes}m`;
+                
+                const currentPickups = parseInt(pickups.textContent);
+                const newPickups = Math.max(0, currentPickups + Math.floor(Math.random() * 3) - 1);
+                pickups.textContent = newPickups;
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+
